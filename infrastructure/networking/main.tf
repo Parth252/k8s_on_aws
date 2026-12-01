@@ -116,3 +116,20 @@ resource "aws_security_group" "k8s-api-lb-sg" {
     cidr_blocks = [aws_vpc.cluster.cidr_block]
   }
 }
+
+resource "aws_security_group" "k8s-api-node-sg" {
+  name_prefix = "${var.project_name}-control-plane-"
+  description = "Security group for Kubernetes control plane nodes"
+  vpc_id      = aws_vpc.cluster.id
+
+  ingress {
+    description = "Allow traffic from the API server load balancer"
+    from_port   = 6443
+    to_port     = 6443
+    protocol    = "tcp"
+    security_groups = [aws_security_group.k8s-api-lb-sg.id]
+  }
+  tags = {
+    Name = "${var.project_name}-control-plane-sg"
+  }
+}

@@ -17,3 +17,8 @@ output "k8s_api_lb_sg_id" {
   description = "Security group for the Kubernetes API server load balancer."
   value       = aws_security_group.k8s-api-lb-sg.id
 }
+
+output "k8s_api_node_sg_id" {
+  description = "Security group for Kubernetes API nodes."
+  value       = aws_security_group.k8s-api-node-sg.id
+}

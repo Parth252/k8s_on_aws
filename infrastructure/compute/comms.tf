@@ -110,3 +110,9 @@ resource "aws_lb_target_group_attachment" "control_plane" {
   target_id        = each.value.id
   port             = 6443
 }
+
+resource "aws_network_interface_sg_attachment" "sg_attachment" {
+  for_each             = local.control_plane_nodes
+  security_group_id    = data.terraform_remote_state.networking.outputs.k8s_api_node_sg_id
+  network_interface_id = each.value.primary_network_interface_id
+}

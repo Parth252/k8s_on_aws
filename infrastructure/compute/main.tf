@@ -121,7 +121,6 @@ resource "aws_instance" "node" {
   }
 }
 
-#s3 bucket for storing scirpts
 resource "random_id" "bucket_suffix" {
   byte_length = 4
 }

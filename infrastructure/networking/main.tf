@@ -66,9 +66,7 @@ resource "aws_route_table_association" "public" {
   subnet_id      = aws_subnet.public[count.index].id
   route_table_id = aws_route_table.public.id
 }
-
-# Session Manager requires no inbound traffic. Kubernetes traffic will later be
-# allowed only between members of this security group in a narrowly scoped rule.
+ 
 resource "aws_security_group" "nodes" {
   name_prefix = "${var.project_name}-nodes-"
   description = "Kubernetes nodes: no internet ingress; outbound access for bootstrapping and SSM"

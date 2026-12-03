@@ -116,3 +116,17 @@ resource "aws_network_interface_sg_attachment" "sg_attachment" {
   security_group_id    = data.terraform_remote_state.networking.outputs.k8s_api_node_sg_id
   network_interface_id = each.value.primary_network_interface_id
 }
+
+resource "aws_route53_record" "k8s-api" {
+  zone_id = aws_route53_zone.k8s.zone_id
+
+  name = "api.${var.private_domain_name}"
+  type = "A"
+  ttl  = 300
+
+  alias {
+    name                   = aws_lb.k8s-api-lb.dns_name
+    zone_id                = aws_lb.k8s-api-lb.zone_id
+    evaluate_target_health = true
+  }
+}

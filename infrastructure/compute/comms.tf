@@ -38,8 +38,6 @@ resource "aws_vpc_dhcp_options_association" "k8s" {
   dhcp_options_id = aws_vpc_dhcp_options.k8s.id
 }
 
-#SSH configuration for the nodes
-
 locals {
   ssh_config = join("\n", [
     for node_name, node in local.nodes : <<-SSH
@@ -57,7 +55,6 @@ resource "tls_private_key" "cluster" {
   algorithm = "ED25519"
 }
 
-#Load Balancer for the Kubernetes API server
 locals {
   control_plane_nodes = {
     for name, instance in aws_instance.node :

@@ -47,6 +47,7 @@ echo "Node type: $NODE_TYPE"
 
 if [[ "$NODE_TYPE" == "control-plane" ]]; then
     $SCRIPT_DIR/installation/kubelet.sh $K8s_VERSION
+    $SCRIPT_DIR/configuration/control-plane.sh
 elif [[ "$NODE_TYPE" == "worker" ]]; then
     $SCRIPT_DIR/installation/kubelet.sh $K8s_VERSION
 else
@@ -54,13 +55,4 @@ else
 fi
 
 echo "installations complete"
-echo "========================================"
-
-echo "========================================"
-echo "Configuring master nodes"
-
-if [[ "$NODE_TYPE" == "control-plane" ]]; then
-    $SCRIPT_DIR/configuration/control-plane.sh
-
-echo "Master configuration complete"
 echo "========================================"

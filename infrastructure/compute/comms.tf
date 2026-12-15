@@ -119,7 +119,6 @@ resource "aws_route53_record" "k8s-api" {
 
   name = "api.${var.private_domain_name}"
   type = "A"
-  ttl  = 300
 
   alias {
     name                   = aws_lb.k8s-api-lb.dns_name
